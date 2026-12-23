@@ -134,7 +134,19 @@ th { color: var(--ash); font-weight: 500; }
 .cards, .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .cards { grid-template-columns: repeat(4, 1fr); }
 .cards li { border: 2px solid var(--line); border-radius: 14px; padding: 1rem; color: var(--ash); }
-.cards span { display: block; font-size: 1.9rem; }
+.cards .card-icon { display: block; width: 2.6rem; height: 2.6rem; margin: 0 0 .55rem; }
+.cards .s, .cards .dash, .cards .hi, .cards .h, .cards .cut { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cards .s { stroke: var(--ash); stroke-width: 2.8; }
+.cards .gf { fill: var(--pane); fill-opacity: .16; stroke: var(--pane); stroke-width: 2.8; }
+.cards .gl { fill: #253135; stroke: var(--pane); stroke-width: 2.8; stroke-linejoin: round; }
+.cards .dash { stroke: var(--ash); stroke-width: 2.6; stroke-dasharray: 3 5; }
+.cards .mf { fill: #52658e; fill-opacity: .38; stroke: var(--ash); stroke-width: 2.8; stroke-linejoin: round; }
+.cards .hi { stroke: var(--chalk); stroke-opacity: .75; stroke-width: 2.2; }
+.cards .cut { stroke: var(--wall); stroke-width: 6.4; }
+.cards .h { stroke: var(--ember); stroke-width: 3; }
+.cards .sf { fill: var(--ash); }
+.cards .hf { fill: var(--ember); }
+.cards .hf2 { fill: var(--wall); }
 .cards strong { display: block; margin: .3rem 0; font-size: 1.1rem; }
 .flow { grid-template-columns: repeat(3, 1fr); text-align: center; }
 .flow li { position: relative; color: var(--ash); }
@@ -159,6 +171,7 @@ th { color: var(--ash); font-weight: 500; }
   .screen.notes { justify-content: flex-start; }
   .cards { grid-template-columns: 1fr 1fr; gap: .5rem; }
   .cards li { padding: .6rem; font-size: .85rem; }
+  .cards .card-icon { width: 2.2rem; height: 2.2rem; }
   .screen.intro { grid-template-rows: auto 1fr; }
   .screen.intro .slot { order: 0; }
   footer p { display: none; }
