@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gather: glassblowing recipes from waste glass</title>
+<meta name="description" content="Gather finds what to mix into old bottles and windows so a glass studio can try blowing them again.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="mark">Gather</span>
+  <nav id="stations" aria-label="Steps"></nav>
+</header>
+
+<main id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="art" aria-hidden="true"></canvas>
+
+  <section class="screen intro" data-id="start" data-name="Start">
+    <div class="panel">
+      <h1>Turn old glass into glass you can blow</h1>
+      <p class="lead">Bottles and windows are hard to blow by hand. Gather finds the few powders to add.</p>
+      <button type="button" class="primary" id="begin">Try it with your glass <kbd>→</kbd></button>
+    </div>
+    <div class="slot" role="img" aria-label="Old glass, plus a few powders, makes glass you can blow"></div>
+  </section>
+
+  <section class="screen" data-id="pile" data-name="Your glass">
+    <div class="panel">
+      <h2>What glass do you have?</h2>
+      <ul id="stock"></ul>
+      <p class="quiet"><button type="button" class="link" id="sample">Use an example</button><button type="button" class="link" id="clear">Empty</button><button type="button" class="link" id="more" aria-expanded="false">Powders</button></p>
+      <ul id="extra" hidden></ul>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="screen" data-id="furnace" data-name="Melt">
+    <div class="panel">
+      <h2>Heat it</h2>
+      <p class="lead">Watch which glass goes soft first.</p>
+      <p class="huge" id="furnaceTemp"></p>
+      <input type="range" id="furnaceRange" min="20" max="1500" step="10" aria-label="Furnace temperature">
+      <div class="keys">
+        <button type="button" id="hotter"><kbd>↑</kbd> Hotter</button>
+        <button type="button" id="cooler"><kbd>↓</kbd> Cooler</button>
+      </div>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="screen" data-id="pipe" data-name="Blow">
+    <div class="panel">
+      <h2>Shape it</h2>
+      <p class="lead">Keep the marker in the green zone, then blow.</p>
+      <p class="sr" id="verdict" aria-live="polite"></p>
+      <div class="keys"><button type="button" id="reheat"><kbd>↑</kbd> Reheat</button><button type="button" id="blow"><kbd class="wide">space</kbd> Blow</button></div>
+      <p class="warn" id="warnings"></p>
+      <details>
+        <summary>The numbers</summary>
+        <svg id="curve" viewBox="0 0 320 170" role="img" aria-label="How runny or stiff the glass is at each temperature"></svg>
+        <dl id="numbers"></dl>
+      </details>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="screen" data-id="recipe" data-name="Recipe">
+    <div class="panel">
+      <h2>Your recipe</h2>
+      <form id="settings">
+        <label>Furnace max °C<input type="number" name="furnace" value="1400" min="1100" max="1550" step="10"></label>
+        <label>Make, kg<input type="number" name="batch" value="10" min="1" max="200"></label>
+        <label title="How much the glass grows when heated. Glasses joined together should have close numbers or they can crack.">Expansion ⓘ<input type="number" name="target" value="96" min="70" max="130"></label>
+        <label class="check"><input type="checkbox" name="mixColours"> Mix colours</label>
+        <button type="submit" class="primary">Find my recipe <kbd class="wide">enter</kbd></button>
+      </form>
+      <div id="result" aria-live="polite"></div>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="screen" data-id="proof" data-name="Trust">
+    <div class="panel">
+      <h2>Can you trust it?</h2>
+      <p class="lead">Tested on glasses it had never seen.</p>
+      <div class="buttons" id="propTabs" role="group" aria-label="What to check"></div>
+      <div id="bars"></div>
+      <div class="keys"><button type="button" id="propUp"><kbd>↑</kbd> Previous</button><button type="button" id="propDown"><kbd>↓</kbd> Next</button></div>
+      <details>
+        <summary>Three real bottles</summary>
+        <table id="cullet"></table>
+        <p class="hint">Measured by a US national laboratory (the blue dots). The most extreme 4% of dots fall outside the chart.</p>
+      </details>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="screen notes" data-id="notes" data-name="Limits">
+    <h2>Before you melt</h2>
+    <ul class="cards">
+      <li><span aria-hidden="true">🧪</span><strong>Never tested</strong>Melt a small batch first and check it for stress.</li>
+      <li><span aria-hidden="true">🎨</span><strong>No colour forecast</strong>Bubbles and crystals are not predicted either.</li>
+      <li><span aria-hidden="true">❓</span><strong>Your glass may differ</strong>The figures are typical or sampled, not measured from your pile.</li>
+      <li><span aria-hidden="true">⚠️</span><strong>Trained studios only</strong>Vent and protect. No lead crystal, screens, mirrors, tubes or unknown glass.</li>
+    </ul>
+    <ol class="flow">
+      <li><strong>33,645</strong>measured glasses</li>
+      <li><strong>A model</strong>learns recipe to behaviour</li>
+      <li><strong>A search</strong>finds your mix, in your browser</li>
+    </ol>
+    <p class="sources">Quadratic ridge regression on oxide fractions (<a href="model.json">coefficients</a>). Data: <a href="https://github.com/epam/SciGlass">SciGlass</a> (Open Database License), <a href="https://www.osti.gov/servlets/purl/15010651">PNNL-14227</a>, <a href="https://en.wikipedia.org/wiki/Soda%E2%80%93lime_glass">typical window glass</a>. Related: <a href="https://docs.sciglass.uni-jena.de/guide/sidebar/property-predictor/">SciGlass Next</a>, <a href="https://bulletin.ceramics.org/article/glasspanacea-a-user-friendly-free-software-tool-for-the-formulation-of-glasses-glass-ceramics-and-ceramics/">GlassPanacea</a>, <a href="https://doi.org/10.1111/ijag.70029">Ercoli</a>. A trade body says building glass is <a href="https://glassforeurope.com/recycling/">almost never recycled into new glass</a>. No carbon saving is claimed. Built during the Future Materials hackathon with Claude Code. Animations are illustrations, not physics.</p>
+  </section>
+</main>
+
+<footer>
+  <button type="button" class="nav" id="back"><kbd>←</kbd><span><small>Back</small><b></b></span></button>
+  <p id="where"></p>
+  <button type="button" class="nav go" id="next"><span><small>Next</small><b></b></span><kbd>→</kbd></button>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
