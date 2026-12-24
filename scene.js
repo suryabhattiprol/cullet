@@ -369,7 +369,7 @@ export function createScene() {
     g.font = `700 ${narrow ? 12 : 15}px Figtree, system-ui`; g.textBaseline = "middle"; g.textAlign = "center";
     g.fillStyle = "#ffffff";
     g.fillText(`Measured in a lab (${unit})`, x + size / 2, y + size + 42);
-    g.save(); g.translate(x - 30, y + size / 2); g.rotate(-Math.PI / 2); g.fillText(`Gather's guess (${unit})`, 0, 0); g.restore();
+    g.save(); g.translate(x - 30, y + size / 2); g.rotate(-Math.PI / 2); g.fillText(`Cullet's guess (${unit})`, 0, 0); g.restore();
     g.fillStyle = "#c4cee2"; g.font = "500 14px Figtree, system-ui";
     g.fillText(Math.round(lo), x + 8, y + size + 22); g.fillText(Math.round(hi), x + size - 8, y + size + 22);
     g.save();
@@ -431,7 +431,7 @@ export function createScene() {
     mark(X + third, my, [[-r, 0, r, 0], [0, -r, 0, r]]);
     mark(X + third * 2 - 16 * s, my, [[-r, 0, r, 0], [r, 0, 0, -r * 0.8], [r, 0, 0, r * 0.8]]);
     const size = Math.max(13, Math.min(21, third * 0.066));
-    [["Your old glass", "bottles, windows"], ["A few powders", "Gather works out how much"], ["Glass to blow", "a recipe to test"]].forEach(([a, b], i) => {
+    [["Your old glass", "bottles, windows"], ["A few powders", "Cullet works out how much"], ["Glass to blow", "a recipe to test"]].forEach(([a, b], i) => {
       const x = X + third * (i + 0.5);
       g.fillStyle = "#fff"; g.font = `800 ${size}px Figtree, system-ui`;
       g.fillText(third < 120 ? ["Old glass", "Powders", "To blow"][i] : a, x, Y + base + 30);

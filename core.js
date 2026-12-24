@@ -1,4 +1,4 @@
-// Gather's chemistry, property model and recipe solver. Pure functions, no DOM.
+// Cullet's chemistry, property model and recipe solver. Pure functions, no DOM.
 // The website and the tests (test/gate.mjs) run this same file.
 
 // g/mol
