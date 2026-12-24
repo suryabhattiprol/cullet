@@ -1,4 +1,4 @@
-"""Train Gather's glass property models on SciGlass and test them on unseen publications.
+"""Train Cullet's glass property models on SciGlass and test them on unseen publications.
 
 Data: SciGlass (ODbL), https://github.com/drcassar/SciGlass, file sciglass/select/SciGK.csv.zip.
 Run: python3 -I model/train.py   (writes site/model.json and model/report.json)
@@ -9,7 +9,7 @@ import csv, io, json, os, sys, zipfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.expanduser("~/.cache/gather/SciGK.csv.zip")
+DATA = os.path.expanduser("~/.cache/cullet/SciGK.csv.zip")
 
 # mol% columns in SciGK -> names used by the site
 OXIDES = {"SIO2": "SiO2", "AL2O3": "Al2O3", "B2O3": "B2O3", "CAO": "CaO", "MgO": "MgO",

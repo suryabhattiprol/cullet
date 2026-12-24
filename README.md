@@ -1,10 +1,10 @@
-# Gather
+# Cullet
 
 Tip in the waste glass you have, see how it would behave on the blowpipe, and get the recipe that uses the most of it.
 
-No recipe from Gather has been melted. Treat every output as a starting point for a small test melt by a trained studio.
+No recipe from Cullet has been melted. Treat every output as a starting point for a small test melt by a trained studio.
 
-**Live site: https://suryabhattiprol.github.io/gather/**
+Live site: not published yet.
 
 ## Run it
 
@@ -12,13 +12,13 @@ No recipe from Gather has been melted. Treat every output as a starting point fo
 
 Then open http://localhost:4173.
 
-Gather is one screen with seven steps: Start, Your glass, Melt, Blow, Recipe, Trust and Limits. Left and right arrows (or the large Back and Next buttons) move between them. Up and down change the furnace heat, reheat or cool the gather, or switch the property on the Trust chart. Space blows into the gather. Enter finds the recipe.
+Cullet is one screen with seven steps: Start, Your glass, Melt, Blow, Recipe, Trust and Limits. Left and right arrows (or the large Back and Next buttons) move between them. Up and down change the furnace heat, reheat or cool the gather, or switch the property on the Trust chart. Space blows into the gather. Enter finds the recipe.
 
 The animations are illustrations driven by each material's predicted viscosity, not a physics simulation.
 
 ## Reproduce the numbers
 
-Download `sciglass/select/SciGK.csv.zip` from https://github.com/drcassar/SciGlass into `~/.cache/gather/`, then:
+Download `sciglass/select/SciGK.csv.zip` from https://github.com/drcassar/SciGlass into `~/.cache/cullet/`, then:
 
     python3 -I model/train.py   # fits and tests the models (needs numpy)
     node test/gate.mjs          # recipe tests and the three bottle glasses
@@ -46,7 +46,7 @@ At a 1400 °C furnace limit, all three test piles got a recipe (70 to 92% waste)
 
 ## Limits
 
-Gather cannot predict colour, bubbles, foaming or crystallisation, or certify that two glasses are safe to join. Window and borosilicate compositions are typical values. The expansion data mixes several measurement temperature ranges.
+Cullet cannot predict colour, bubbles, foaming or crystallisation, or certify that two glasses are safe to join. Window and borosilicate compositions are typical values. The expansion data mixes several measurement temperature ranges.
 
 ## Credits
 
@@ -59,6 +59,10 @@ Gather cannot predict colour, bubbles, foaming or crystallisation, or certify th
 ## Data licence
 
 `site/model.json`, `site/report.json` and `model/report.json` are derived from the SciGlass database and are shared under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## Earlier version
+
+Cullet was first built and entered as [Gather](https://github.com/suryabhattiprol/gather) in the Future Materials Innovation Challenge 2026. This repository keeps that commit history; the change here is the new name.
 
 ## AI disclosure
 

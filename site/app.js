@@ -245,7 +245,7 @@ function showProp(key) {
   const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
   const ours = runs.map((r) => r.median), theirs = runs.map((r) => r.baseline_median);
   const u = unit === "units" ? "points" : unit;
-  $("#bars").innerHTML = `<p class="bar"><span>Gather is usually off by <b>${span(ours, d)} ${u}</b></span><i style="width:${Math.max(3, (100 * mean(ours)) / mean(theirs))}%"></i></p>
+  $("#bars").innerHTML = `<p class="bar"><span>Cullet is usually off by <b>${span(ours, d)} ${u}</b></span><i style="width:${Math.max(3, (100 * mean(ours)) / mean(theirs))}%"></i></p>
     <p class="bar other"><span>Just guessing: <b>${span(theirs, d)} ${u}</b></span><i style="width:100%"></i></p>`;
   const marks = Object.entries(MEASURED).filter(([, m]) => m[key]);
   $("#cullet").innerHTML = marks.length

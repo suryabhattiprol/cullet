@@ -1,4 +1,4 @@
-// WebGL2 renderer for Gather. Glass is drawn as glass: each shape gets a surface normal and a
+// WebGL2 renderer for Cullet. Glass is drawn as glass: each shape gets a surface normal and a
 // thickness, so it refracts whatever is behind it, absorbs light by thickness (Beer-Lambert),
 // reflects a small studio of soft lights, and emits its own light when hot.
 // All positions passed in are CSS pixels of the canvas, y pointing down.
