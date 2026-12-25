@@ -4,7 +4,7 @@ Tip in the waste glass you have, see how it would behave on the blowpipe, and ge
 
 No recipe from Cullet has been melted. Treat every output as a starting point for a small test melt by a trained studio.
 
-Live site: not published yet.
+**Live site: https://suryabhattiprol.github.io/cullet/**
 
 ## Run it
 
