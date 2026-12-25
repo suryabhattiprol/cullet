@@ -42,7 +42,7 @@ Download `sciglass/select/SciGK.csv.zip` from https://github.com/drcassar/SciGla
 
 On three measured bottle glasses (PNNL-14227) the model reads the melting temperature 28 to 46 °C low.
 
-At a 1400 °C furnace limit, all three test piles got a recipe (70 to 92% waste) and adding soda ash alone did not. At 1450 °C, soda ash alone does just as well on the two piles made mostly of window glass. The 1400 °C default was chosen after seeing this.
+At a 1400 °C furnace limit, two of the three test piles got a recipe (81 to 92% waste), the bar clear-out got none, and adding soda ash alone failed on all three. At 1450 °C all three got a recipe. At 1450 °C, soda ash alone does just as well on the two piles made mostly of window glass. The 1400 °C default was chosen after seeing this.
 
 ## Limits
 

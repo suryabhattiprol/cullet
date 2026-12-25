@@ -200,6 +200,7 @@ function findRecipe() {
       if (r.fails.furnace) why.push("will not melt at your furnace heat");
       if (r.fails.expansion) why.push("cannot reach your expansion");
       if (r.fails.workingRange) why.push("stiffens too fast to work");
+      if (r.fails.caps) why.push("needs more powder than the limits allow");
       if (r.fails.domain) why.push("is too unusual to predict");
       out.innerHTML = `<p class="big">No recipe yet</p><p>This pile ${why.join(" and ")}. Try a hotter furnace or add window or bottle glass.</p>`;
       return;
@@ -211,6 +212,7 @@ function findRecipe() {
       .map(([id, kg]) => `<li><span class="chip" style="background:rgb(${LOOK[id].rgb})"></span>${NAMES[id]}<b>${kg.toFixed(2)} kg</b></li>`).join("");
     const buy = amounts(ADDITIVES);
     out.innerHTML = `<p class="huge">${Math.round(100 * r.wasteShare)}%<small>old glass</small></p>
+      ${r.mass < opts.batch * 0.99 ? `<p class="warn" role="status"><strong>Makes ${r.mass.toFixed(1)} kg, not ${opts.batch} kg.</strong> ${left.length ? "One colour of your glass runs short." : "Your pile runs short."}</p>` : ""}
       <h3>From your pile</h3><ul class="amounts">${amounts(WASTE)}</ul>
       ${buy ? `<h3>Add</h3><ul class="amounts">${buy}</ul>` : ""}
       ${left.length ? `<p class="hint">Left out to keep colour: ${left.join(", ")}.</p>` : ""}
