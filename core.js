@@ -117,12 +117,15 @@ export function evaluate(model, charge, opts) {
     furnace: Math.max(0, props.melt.high - opts.furnace), // upper band, not the central guess
     workingRange: Math.max(0, opts.minWorkingRange - workingRange),
     domain: outOfRange(model, x).length,
+    // each powder stays under its share of the glass actually made, also in a short batch
+    caps: Object.entries(charge).reduce((over, [id, kg]) =>
+      over + (ADDITIVES[id] && mass ? Math.max(0, kg / mass - ADDITIVES[id].max - 1e-9) : 0), 0),
   };
   return { x, mass, props, workingRange, wasteShare: mass ? wasteGlass / mass : 0, co2, fails,
            feasible: Object.values(fails).every((v) => v === 0) };
 }
 
-const penalty = (f) => f.expansion / 1 + f.furnace / 10 + f.workingRange / 10 + f.domain * 5;
+const penalty = (f) => f.expansion / 1 + f.furnace / 10 + f.workingRange / 10 + f.domain * 5 + f.caps * 100;
 
 function random(seed) { // mulberry32, so the same pile always gives the same recipe
   return () => {
